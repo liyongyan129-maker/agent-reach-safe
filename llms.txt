@@ -1,0 +1,31 @@
+# agent-reach
+
+> Safe, local-first internet access for AI agents. Installs and health-checks upstream tools for 6 public sources — web pages, YouTube, GitHub, Bilibili, V2EX, and RSS. Zero login, zero cookies, zero third-party data services; content is fetched directly from the source.
+
+## Quick Start
+
+- [Installation Guide](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/docs/install.md): Step-by-step setup for AI agents
+- [README](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/README.md): Full documentation
+
+## Core Commands
+
+- [CLI Usage](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/docs/install.md): `agent-reach doctor --json` shows channel health; agents then call upstream tools directly (`yt-dlp`, `gh`, `bili`, `feedparser`, ...).
+
+## Key Features
+
+- Read any public web page locally (urllib → Markdown, no third-party proxy)
+- YouTube subtitles / metadata / search / comments via yt-dlp
+- GitHub repos / code search / issues / PRs via the official gh CLI
+- Bilibili search / hot / rank / video detail via bili-cli (no login)
+- V2EX topics / nodes / replies / users via the public API
+- RSS / Atom feeds via feedparser
+- Self-diagnosis: `agent-reach doctor`
+- Default-safe installer: `agent-reach install` is read-only unless `--system`
+
+## Troubleshooting
+
+- [Troubleshooting Guide](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/docs/troubleshooting.md)
+
+## Optional
+
+- [SKILL.md](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/agent_reach/skill/SKILL.md): Integration guide for AI agent frameworks (Claude Code, OpenClaw, Cursor, ...)

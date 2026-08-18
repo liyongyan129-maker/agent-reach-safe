@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆角方块背景 -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+
+  <!-- 眼睛轮廓 -->
+  <path d="M28 128
+           C28 128 76 64 128 64
+           C180 64 228 128 228 128
+           C228 128 180 192 128 192
+           C76 192 28 128 28 128 Z"
+        fill="#ffffff"/>
+
+  <!-- 虹膜 -->
+  <circle cx="128" cy="128" r="34" fill="url(#iris)"/>
+
+  <!-- 瞳孔 -->
+  <circle cx="128" cy="128" r="14" fill="#0f172a"/>
+
+  <!-- 高光 -->
+  <circle cx="118" cy="118" r="6" fill="#ffffff" opacity="0.9"/>
+
+  <!-- 眼角信号点：代表「接入互联网」 -->
+  <circle cx="218" cy="48" r="7" fill="#ffffff" opacity="0.9"/>
+  <circle cx="218" cy="48" r="13" fill="#ffffff" opacity="0.25"/>
+</svg>
