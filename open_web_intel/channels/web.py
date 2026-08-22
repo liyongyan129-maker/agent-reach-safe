@@ -12,7 +12,7 @@ import urllib.request
 from html.parser import HTMLParser
 from typing import Optional
 
-from agent_reach.utils.url import normalize_public_http_url
+from open_web_intel.utils.url import normalize_public_http_url
 
 from .base import Channel
 

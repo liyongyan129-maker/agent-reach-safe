@@ -44,7 +44,7 @@ AI Agent 能写代码、改文档、管项目，但让它上网找点东西就�
 
 1. **选型** — 每个平台挑一个最稳的免费/官方工具
 2. **安装** — 替你装好这些上游工具
-3. **体检** — `agent-reach doctor` 一条命令告诉你哪个通、哪个不通、怎么修
+3. **体检** — `open-web-intel doctor` 一条命令告诉你哪个通、哪个不通、怎么修
 
 装完之后，Agent **直接调用上游工具**（yt-dlp、gh、bili、feedparser），不经过中转。
 
@@ -60,25 +60,25 @@ AI Agent 能写代码、改文档、管项目，但让它上网找点东西就�
 
 就这一步。Agent 会自己完成剩下的所有事情。
 
-> 🛡️ **默认安全：** `agent-reach install` 默认只检查环境，不自动装系统包、不写配置。
+> 🛡️ **默认安全：** `open-web-intel install` 默认只检查环境，不自动装系统包、不写配置。
 > 只有显式 `--system` 才安装系统依赖和注册 skill。
 
 ### 命令速览
 
 ```bash
-agent-reach install --env=auto              # 只读检查（默认）
-agent-reach install --env=auto --system     # 显式授权后安装
-agent-reach doctor                          # 体检，看每个渠道状态
-agent-reach doctor --json                   # 机器可读输出
-agent-reach check-update                    # 检查新版本
-agent-reach uninstall                       # 卸载
+open-web-intel install --env=auto              # 只读检查（默认）
+open-web-intel install --env=auto --system     # 显式授权后安装
+open-web-intel doctor                          # 体检，看每个渠道状态
+open-web-intel doctor --json                   # 机器可读输出
+open-web-intel check-update                    # 检查新版本
+open-web-intel uninstall                       # 卸载
 ```
 
 ### 装好就能用
 
 ```bash
 # 读任意公开网页（本地抓取，转 Markdown）
-python3 -c "from agent_reach.channels.web import WebChannel; print(WebChannel().read('URL'))"
+python3 -c "from open_web_intel.channels.web import WebChannel; print(WebChannel().read('URL'))"
 
 # YouTube 字幕
 yt-dlp --write-sub --write-auto-sub --skip-download -o "/tmp/%(id)s" "URL"
@@ -90,7 +90,7 @@ gh search repos "query" --sort stars --limit 10
 bili search "query" --type video -n 5
 
 # V2EX 热门
-curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1.0"
+curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: open-web-intel/1.0"
 ```
 
 **不需要记命令。** Agent 读了 SKILL.md 之后自己知道该调什么。
@@ -101,7 +101,7 @@ curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1
 
 | 措施 | 说明 |
 |------|------|
-| 🔒 凭据本地存储 | 配置存 `~/.agent-reach/config.yaml`，权限 600，只存可选的 GitHub Token / 代理 |
+| 🔒 凭据本地存储 | 配置存 `~/.open-web-intel/config.yaml`，权限 600，只存可选的 GitHub Token / 代理 |
 | 🛡️ 默认安全 | `install` 默认只读；只有显式 `--system` 才改系统 |
 | 👀 完全开源 | 代码透明，随时可审查 |
 | 🔍 SSRF 防护 | 本地抓取拒绝内网 IP、localhost、云 metadata 地址等，防止被诱导读取内部资源 |
@@ -116,8 +116,8 @@ curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1
 pipx install https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 
 # 卸载
-agent-reach uninstall
-pip uninstall agent-reach
+open-web-intel uninstall
+pip uninstall open-web-intel
 ```
 
 详见 [docs/install.md](docs/install.md) 和 [docs/update.md](docs/update.md)。

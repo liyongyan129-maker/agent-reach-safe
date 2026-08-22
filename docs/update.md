@@ -26,7 +26,7 @@ Update the OpenWebIntel package, its upstream tools, and the registered skill.
 
 ```bash
 # pipx install
-pipx upgrade agent-reach || pipx install --force https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
+pipx upgrade open-web-intel || pipx install --force https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 
 # Or plain pip / venv
 python -m pip install --upgrade https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
@@ -48,13 +48,13 @@ brew upgrade gh 2>/dev/null || true   # macOS
 ### Step 3: Refresh the skill files
 
 ```bash
-agent-reach skill --install
+open-web-intel skill --install
 ```
 
 ### Step 4: Verify
 
 ```bash
-agent-reach doctor
+open-web-intel doctor
 ```
 
 Report the results. If any channel regressed, follow the prescriptions in the

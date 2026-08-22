@@ -4,8 +4,8 @@
 
 import pytest
 
-import agent_reach.doctor as doctor
-from agent_reach.config import Config
+import open_web_intel.doctor as doctor
+from open_web_intel.config import Config
 
 
 class _StubChannel:
@@ -109,7 +109,7 @@ class TestDoctor:
 
 def test_stale_active_backend_does_not_leak_into_errored_result(monkeypatch):
     """渠道单例上一轮的 active_backend 不得泄漏进本轮异常结果(Codex review 发现)。"""
-    from agent_reach import doctor
+    from open_web_intel import doctor
 
     class _ExplodingChannel:
         name = "boom"

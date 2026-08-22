@@ -1,9 +1,9 @@
 """Secrets embedded in URLs must not reach user-facing diagnostics."""
 
 
-from agent_reach.channels import v2ex as v2ex_module
-from agent_reach.channels.v2ex import V2EXChannel
-from agent_reach.utils.text import scrub_url_credentials
+from open_web_intel.channels import v2ex as v2ex_module
+from open_web_intel.channels.v2ex import V2EXChannel
+from open_web_intel.utils.text import scrub_url_credentials
 
 
 def test_scrubs_userinfo_and_sensitive_query_values():

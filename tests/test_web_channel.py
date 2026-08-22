@@ -11,7 +11,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from agent_reach.channels.web import (
+from open_web_intel.channels.web import (
     _MAX_RESPONSE_BYTES,
     _UA,
     WebChannel,

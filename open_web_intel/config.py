@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Configuration storage for agent_reach.
+"""Configuration storage for open_web_intel.
 
-Settings live in ``~/.agent-reach/config.yaml``. Reading never creates files or
+Settings live in ``~/.open-web-intel/config.yaml``. Reading never creates files or
 directories; the private directory is created lazily on the first write. The
 file and its directory are owner-only (0o600 / 0o700) and every symlink in the
 path is rejected so a hostile link can never redirect a credential read/write.
@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 import yaml
 
-from agent_reach.utils.paths import (
+from open_web_intel.utils.paths import (
     PrivatePathError,
     ensure_no_symlink_path,
     home_dir,
@@ -109,9 +109,9 @@ def _atomic_write_yaml(target: Path, data: dict) -> None:
 
 
 class Config:
-    """Manage agent_reach configuration."""
+    """Manage open_web_intel configuration."""
 
-    CONFIG_DIR = home_dir() / ".agent-reach"
+    CONFIG_DIR = home_dir() / ".open-web-intel"
     CONFIG_FILE = CONFIG_DIR / "config.yaml"
 
     #: Feature name -> config keys required for it to count as configured.

@@ -3,8 +3,8 @@
 
 import subprocess
 
-from agent_reach.channels import get_all_channels
-from agent_reach.config import Config
+from open_web_intel.channels import get_all_channels
+from open_web_intel.config import Config
 
 
 def _fake_run_ok(cmd, **kwargs):
@@ -80,7 +80,7 @@ def test_ordered_backends_contract(tmp_path):
 
 def test_ordered_backends_override_moves_backend_to_front():
     """Config key <channel>_backend promotes the named backend to front."""
-    from agent_reach.channels.bilibili import BilibiliChannel
+    from open_web_intel.channels.bilibili import BilibiliChannel
 
     ch = BilibiliChannel()
     ordered = ch.ordered_backends({"bilibili_backend": "B站搜索 API"})
@@ -94,7 +94,7 @@ def test_ordered_backends_override_moves_backend_to_front():
 
 def test_youtube_warns_when_node_only_and_no_config(monkeypatch, tmp_path):
     """YouTube should warn when only Node.js is installed but no yt-dlp config exists."""
-    from agent_reach.channels.youtube import YouTubeChannel
+    from open_web_intel.channels.youtube import YouTubeChannel
 
     def fake_which(cmd):
         if cmd == "yt-dlp":
@@ -116,7 +116,7 @@ def test_youtube_warns_when_node_only_and_no_config(monkeypatch, tmp_path):
 
 def test_youtube_warns_with_windows_specific_fix_command(monkeypatch, tmp_path):
     """Windows guidance should use a PowerShell-style yt-dlp config command."""
-    from agent_reach.channels.youtube import YouTubeChannel
+    from open_web_intel.channels.youtube import YouTubeChannel
 
     def fake_which(cmd):
         if cmd == "yt-dlp":
@@ -127,7 +127,7 @@ def test_youtube_warns_with_windows_specific_fix_command(monkeypatch, tmp_path):
 
     monkeypatch.setattr("shutil.which", fake_which)
     monkeypatch.setattr("subprocess.run", _fake_run_ok)
-    monkeypatch.setattr("agent_reach.utils.paths.sys.platform", "win32")
+    monkeypatch.setattr("open_web_intel.utils.paths.sys.platform", "win32")
     monkeypatch.setenv("APPDATA", str(tmp_path / "AppData" / "Roaming"))
 
     ch = YouTubeChannel()
@@ -139,7 +139,7 @@ def test_youtube_warns_with_windows_specific_fix_command(monkeypatch, tmp_path):
 
 def test_youtube_ok_when_deno_installed(monkeypatch):
     """YouTube should return ok when Deno is installed (no config needed)."""
-    from agent_reach.channels.youtube import YouTubeChannel
+    from open_web_intel.channels.youtube import YouTubeChannel
 
     def fake_which(cmd):
         if cmd == "yt-dlp":
@@ -159,7 +159,7 @@ def test_youtube_ok_when_deno_installed(monkeypatch):
 
 def test_channel_can_handle_contract():
     url_samples = {
-        "github": "https://github.com/panniantong/agent-reach",
+        "github": "https://github.com/panniantong/open-web-intel",
         "youtube": "https://youtube.com/watch?v=abc",
         "bilibili": "https://www.bilibili.com/video/BV1xx411",
         "rss": "https://example.com/feed.xml",

@@ -13,17 +13,17 @@ License: MIT | Version: 1.0.0
 ## Commands
 - `pip install -e .` — Dev install
 - `pytest tests/ -v` — All tests
-- `python -m agent_reach.cli doctor` — Run diagnostics
-- `python -m agent_reach.cli install --env=auto` — Read-only check
+- `python -m open_web_intel.cli doctor` — Run diagnostics
+- `python -m open_web_intel.cli install --env=auto` — Read-only check
 
 ## Structure
-- `agent_reach/cli.py` — CLI entry point (argparse)
-- `agent_reach/core.py` — Core routing logic
-- `agent_reach/config.py` — Config management (YAML, env vars)
-- `agent_reach/doctor.py` — Diagnostics engine
-- `agent_reach/channels/` — One file per platform (web.py, youtube.py, github.py, bilibili.py, v2ex.py, rss.py)
-- `agent_reach/channels/base.py` — Base channel class
-- `agent_reach/skill/` — Agent skill files
+- `open_web_intel/cli.py` — CLI entry point (argparse)
+- `open_web_intel/core.py` — Core routing logic
+- `open_web_intel/config.py` — Config management (YAML, env vars)
+- `open_web_intel/doctor.py` — Diagnostics engine
+- `open_web_intel/channels/` — One file per platform (web.py, youtube.py, github.py, bilibili.py, v2ex.py, rss.py)
+- `open_web_intel/channels/base.py` — Base channel class
+- `open_web_intel/skill/` — Agent skill files
 - `tests/` — pytest tests
 
 ## Conventions
@@ -37,6 +37,6 @@ License: MIT | Version: 1.0.0
 ## Rules
 - NEVER add cookie-based auth, browser-session bridging, or third-party data services
 - OpenWebIntel is a "glue layer" — only route and call, don't reimplement
-- Version in TWO places must match: `pyproject.toml`, `agent_reach/__init__.py`
+- Version in TWO places must match: `pyproject.toml`, `open_web_intel/__init__.py`
 - Always new branch for changes, PR to main, never push to main directly
 - Run `pytest tests/ -v` before committing — all tests must pass

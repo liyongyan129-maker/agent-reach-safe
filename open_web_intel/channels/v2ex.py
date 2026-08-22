@@ -9,12 +9,12 @@ import urllib.request
 from typing import Any
 from urllib.parse import quote, urlencode, urlsplit
 
-from agent_reach.utils.process import utf8_subprocess_env
-from agent_reach.utils.text import scrub_url_credentials
+from open_web_intel.utils.process import utf8_subprocess_env
+from open_web_intel.utils.text import scrub_url_credentials
 
 from .base import Channel
 
-_UA = "agent-reach/1.0"
+_UA = "open-web-intel/1.0"
 _TIMEOUT = 10
 _MAX_RESPONSE_BYTES = 1024 * 1024
 _API_BASE = "https://www.v2ex.com"
@@ -144,7 +144,7 @@ class V2EXChannel(Channel):
     tier = 0
 
     def can_handle(self, url: str) -> bool:
-        from agent_reach.utils.url import host_matches
+        from open_web_intel.utils.url import host_matches
 
         return host_matches(url, "v2ex.com")
 

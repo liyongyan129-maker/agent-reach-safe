@@ -11,9 +11,9 @@ from typing import Dict
 
 from rich.markup import escape
 
-from agent_reach.channels import get_all_channels
-from agent_reach.config import Config
-from agent_reach.utils.text import scrub_url_credentials
+from open_web_intel.channels import get_all_channels
+from open_web_intel.config import Config
+from open_web_intel.utils.text import scrub_url_credentials
 
 
 def check_all(config: Config) -> Dict[str, dict]:
@@ -122,7 +122,7 @@ def format_report(results: Dict[str, dict]) -> str:
                 lines.append(
                     "[bold red][!]  安全提示：config.yaml 权限过宽（其他用户可读）[/bold red]"
                 )
-                lines.append("   修复：chmod 600 ~/.agent-reach/config.yaml")
+                lines.append("   修复：chmod 600 ~/.open-web-intel/config.yaml")
         except OSError:
             pass
 

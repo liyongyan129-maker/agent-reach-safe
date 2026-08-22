@@ -4,10 +4,10 @@
 
 ## 通用网页（本地抓取）
 
-agent_reach 的 web channel 直接抓取目标 URL 并转成 Markdown，数据不出本机。
+open_web_intel 的 web channel 直接抓取目标 URL 并转成 Markdown，数据不出本机。
 
 ```bash
-python3 -c "from agent_reach.channels.web import WebChannel; print(WebChannel().read('URL'))"
+python3 -c "from open_web_intel.channels.web import WebChannel; print(WebChannel().read('URL'))"
 ```
 
 **适用场景**: 读取任意公开网页正文（博客、文档、新闻、GitHub 页面等）。
@@ -31,17 +31,17 @@ for e in feedparser.parse('FEED_URL').entries[:5]:
 
 ```bash
 # 热门主题
-curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1.0"
+curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: open-web-intel/1.0"
 
 # 指定节点最新主题
-curl -s "https://www.v2ex.com/api/topics/show.json?node_name=python" -H "User-Agent: agent-reach/1.0"
+curl -s "https://www.v2ex.com/api/topics/show.json?node_name=python" -H "User-Agent: open-web-intel/1.0"
 
 # 帖子详情 + 回复
-curl -s "https://www.v2ex.com/api/topics/show.json?id=123456" -H "User-Agent: agent-reach/1.0"
-curl -s "https://www.v2ex.com/api/replies/show.json?topic_id=123456" -H "User-Agent: agent-reach/1.0"
+curl -s "https://www.v2ex.com/api/topics/show.json?id=123456" -H "User-Agent: open-web-intel/1.0"
+curl -s "https://www.v2ex.com/api/replies/show.json?topic_id=123456" -H "User-Agent: open-web-intel/1.0"
 
 # 用户信息
-curl -s "https://www.v2ex.com/api/members/show.json?username=alice" -H "User-Agent: agent-reach/1.0"
+curl -s "https://www.v2ex.com/api/members/show.json?username=alice" -H "User-Agent: open-web-intel/1.0"
 ```
 
 **适用场景**: 技术话题、社区讨论、节点浏览。V2EX 公开 API 无搜索端点，搜索请直接访问

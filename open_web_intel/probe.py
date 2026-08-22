@@ -18,7 +18,7 @@ import subprocess
 from dataclasses import dataclass
 from typing import Mapping, Optional, Sequence
 
-from agent_reach.utils.process import utf8_subprocess_env
+from open_web_intel.utils.process import utf8_subprocess_env
 
 #: Exit codes shells use for "found but not executable" / "not found".
 _BROKEN_EXIT_CODES = (126, 127)

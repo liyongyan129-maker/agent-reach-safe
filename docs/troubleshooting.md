@@ -2,7 +2,7 @@
 
 ## YouTube: yt-dlp 提示缺少 JS runtime
 
-**症状：** `agent-reach doctor` 显示 YouTube ⚠️，提示「缺少 JS runtime」。
+**症状：** `open-web-intel doctor` 显示 YouTube ⚠️，提示「缺少 JS runtime」。
 
 **原因：** yt-dlp 读取 YouTube 需要外部 JS runtime（Node.js 或 Deno）。
 
@@ -14,7 +14,7 @@ brew install node        # macOS
 apt install nodejs npm   # Debian/Ubuntu
 
 # 然后配置 yt-dlp 使用 Node.js
-agent-reach install --env=auto --system
+open-web-intel install --env=auto --system
 ```
 
 ## V2EX: API 连接失败
@@ -26,7 +26,7 @@ agent-reach install --env=auto --system
 **解决：**
 
 ```bash
-agent-reach configure proxy          # 保存代理
+open-web-intel configure proxy          # 保存代理
 export HTTP_PROXY="http://host:port"
 export HTTPS_PROXY="http://host:port"
 ```
@@ -40,7 +40,7 @@ export HTTPS_PROXY="http://host:port"
 ```bash
 gh auth login
 # 或配置一个只读 token（提升限额到 5000 次/小时）
-agent-reach configure github-token
+open-web-intel configure github-token
 ```
 
 公开仓库读取无需认证；认证只是提升 API 限额和解锁私有仓库。

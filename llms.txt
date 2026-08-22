@@ -9,7 +9,7 @@
 
 ## Core Commands
 
-- [CLI Usage](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/docs/install.md): `agent-reach doctor --json` shows channel health; agents then call upstream tools directly (`yt-dlp`, `gh`, `bili`, `feedparser`, ...).
+- [CLI Usage](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/docs/install.md): `open-web-intel doctor --json` shows channel health; agents then call upstream tools directly (`yt-dlp`, `gh`, `bili`, `feedparser`, ...).
 
 ## Key Features
 
@@ -19,8 +19,8 @@
 - Bilibili search / hot / rank / video detail via bili-cli (no login)
 - V2EX topics / nodes / replies / users via the public API
 - RSS / Atom feeds via feedparser
-- Self-diagnosis: `agent-reach doctor`
-- Default-safe installer: `agent-reach install` is read-only unless `--system`
+- Self-diagnosis: `open-web-intel doctor`
+- Default-safe installer: `open-web-intel install` is read-only unless `--system`
 
 ## Troubleshooting
 
@@ -28,4 +28,4 @@
 
 ## Optional
 
-- [SKILL.md](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/agent_reach/skill/SKILL.md): Integration guide for AI agent frameworks (Claude Code, OpenClaw, Cursor, ...)
+- [SKILL.md](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/open_web_intel/skill/SKILL.md): Integration guide for AI agent frameworks (Claude Code, OpenClaw, Cursor, ...)

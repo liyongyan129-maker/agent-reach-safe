@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-import agent_reach.cli as cli
+import open_web_intel.cli as cli
 
 
 class _MemoryConfig:
@@ -33,7 +33,7 @@ def _docker_result(args, returncode=0, stdout="", stderr=""):
 def test_configure_reads_secret_from_stdin_without_echoing_it(
     monkeypatch, capsys
 ):
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     secret = "ghp-secret-from-stdin"
     config = _MemoryConfig()
@@ -43,7 +43,7 @@ def test_configure_reads_secret_from_stdin_without_echoing_it(
     monkeypatch.setattr(
         sys,
         "argv",
-        ["agent-reach", "configure", "github-token", "--stdin"],
+        ["open-web-intel", "configure", "github-token", "--stdin"],
     )
 
     cli.main()
@@ -59,7 +59,7 @@ def test_configure_uses_hidden_prompt_when_no_value_is_given(
 ):
     import getpass
 
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     class TtyInput(io.StringIO):
         def isatty(self):
@@ -74,7 +74,7 @@ def test_configure_uses_hidden_prompt_when_no_value_is_given(
     monkeypatch.setattr(
         sys,
         "argv",
-        ["agent-reach", "configure", "github-token"],
+        ["open-web-intel", "configure", "github-token"],
     )
 
     cli.main()
@@ -89,12 +89,12 @@ def test_setup_uses_hidden_prompts_for_secrets(monkeypatch, capsys):
     import getpass
     import shutil
 
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     github_secret = "ghp-secret-from-setup"
     prompts = []
     config = _MemoryConfig()
-    config.config_path = Path("/tmp/agent-reach-test-config.yaml")
+    config.config_path = Path("/tmp/open-web-intel-test-config.yaml")
 
     monkeypatch.setattr(config_module, "Config", lambda: config)
     monkeypatch.setattr(shutil, "which", lambda _name: None)
@@ -116,7 +116,7 @@ def test_setup_uses_hidden_prompts_for_secrets(monkeypatch, capsys):
 def test_configure_positional_secret_warns_to_use_safe_input(
     monkeypatch, capsys
 ):
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     config = _MemoryConfig()
     monkeypatch.setattr(config_module, "Config", lambda: config)
@@ -124,7 +124,7 @@ def test_configure_positional_secret_warns_to_use_safe_input(
     monkeypatch.setattr(
         sys,
         "argv",
-        ["agent-reach", "configure", "github-token", "legacy-secret"],
+        ["open-web-intel", "configure", "github-token", "legacy-secret"],
     )
 
     cli.main()
@@ -148,7 +148,7 @@ def test_configure_rejects_stdin_combined_with_positional_value(
         sys,
         "argv",
         [
-            "agent-reach",
+            "open-web-intel",
             "configure",
             "github-token",
             "legacy-secret",
@@ -172,7 +172,7 @@ def test_install_rejects_safe_and_system_together(monkeypatch, capsys):
     monkeypatch.setattr(
         sys,
         "argv",
-        ["agent-reach", "install", "--safe", "--system"],
+        ["open-web-intel", "install", "--safe", "--system"],
     )
 
     with pytest.raises(SystemExit) as exc:
@@ -186,7 +186,7 @@ def test_install_rejects_unknown_channel_before_side_effects(
     monkeypatch, capsys
 ):
     """A typo in --channels fails before config or system installation starts."""
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     monkeypatch.setattr(cli, "_configure_logging", lambda _verbose=False: None)
     monkeypatch.setattr(
@@ -212,7 +212,7 @@ def test_install_rejects_unknown_channel_before_side_effects(
         sys,
         "argv",
         [
-            "agent-reach",
+            "open-web-intel",
             "install",
             "--env",
             "local",
@@ -230,11 +230,11 @@ def test_install_rejects_unknown_channel_before_side_effects(
 
 def test_doctor_never_installs_or_updates_skill(monkeypatch, capsys):
     """A diagnostic command is read-only and must not mutate agent instructions."""
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     monkeypatch.setattr(config_module, "Config", _MemoryConfig)
-    monkeypatch.setattr("agent_reach.doctor.check_all", lambda _config: {})
-    monkeypatch.setattr("agent_reach.doctor.format_report", lambda _results: "report")
+    monkeypatch.setattr("open_web_intel.doctor.check_all", lambda _config: {})
+    monkeypatch.setattr("open_web_intel.doctor.format_report", lambda _results: "report")
     monkeypatch.setattr(
         cli,
         "_install_skill",
@@ -248,7 +248,7 @@ def test_doctor_never_installs_or_updates_skill(monkeypatch, capsys):
 
 def test_watch_uses_read_only_config(monkeypatch, capsys):
     """Scheduled diagnostics must enforce the same no-write boundary as doctor."""
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     created = []
 
@@ -266,7 +266,7 @@ def test_watch_uses_read_only_config(monkeypatch, capsys):
 
     monkeypatch.setattr(config_module, "Config", RecordingConfig)
     monkeypatch.setattr(
-        "agent_reach.doctor.check_all",
+        "open_web_intel.doctor.check_all",
         lambda _config: {
             "web": {
                 "status": "ok",
@@ -297,7 +297,7 @@ def test_system_install_uses_ytdlp_first_user_config(
     """Installer writes the first config directory that real yt-dlp reads."""
     import shutil
 
-    import agent_reach.utils.paths as paths
+    import open_web_intel.utils.paths as paths
 
     monkeypatch.setattr(paths.Path, "home", classmethod(lambda cls: tmp_path))
     monkeypatch.delenv("XDG_CONFIG_HOME")
@@ -493,7 +493,7 @@ def test_system_install_never_writes_unsupported_ytdlp_flag(
     """A missing, old, or unknown yt-dlp must not receive a fatal option."""
     import shutil
 
-    import agent_reach.utils.paths as paths
+    import open_web_intel.utils.paths as paths
 
     monkeypatch.setattr(paths.sys, "platform", "darwin")
     monkeypatch.setattr(paths.Path, "home", classmethod(lambda cls: tmp_path))
@@ -522,14 +522,14 @@ def test_system_install_never_writes_unsupported_ytdlp_flag(
 
 def test_configure_missing_value_exits_one(monkeypatch, capsys):
     """A selected config key without a value must fail at the CLI boundary."""
-    import agent_reach.config as config_module
+    import open_web_intel.config as config_module
 
     monkeypatch.setattr(config_module, "Config", _MemoryConfig)
     monkeypatch.setattr(cli, "_configure_logging", lambda _verbose=False: None)
     monkeypatch.setattr(
         sys,
         "argv",
-        ["agent-reach", "configure", "github-token"],
+        ["open-web-intel", "configure", "github-token"],
     )
 
     with pytest.raises(SystemExit) as exc:
@@ -539,7 +539,7 @@ def test_configure_missing_value_exits_one(monkeypatch, capsys):
     assert "Missing value for github-token" in capsys.readouterr().out
 
 
-def test_install_dry_run_does_not_create_agent_reach_directory(
+def test_install_dry_run_does_not_create_open_web_intel_directory(
     isolated_home, monkeypatch
 ):
     monkeypatch.setattr(cli, "_install_system_deps_dryrun", lambda: None)
@@ -555,4 +555,4 @@ def test_install_dry_run_does_not_create_agent_reach_directory(
         )
     )
 
-    assert not (isolated_home / ".agent-reach").exists()
+    assert not (isolated_home / ".open-web-intel").exists()

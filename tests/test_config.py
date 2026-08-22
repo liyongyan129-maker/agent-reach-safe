@@ -3,7 +3,7 @@
 
 import pytest
 
-from agent_reach.config import Config, ConfigReadOnlyError, ConfigSecurityError
+from open_web_intel.config import Config, ConfigReadOnlyError, ConfigSecurityError
 
 
 @pytest.fixture
@@ -248,7 +248,7 @@ class TestConfig:
             Config(config_path=config_file)
 
     def test_config_load_is_bounded(self, tmp_path, monkeypatch):
-        import agent_reach.config as config_module
+        import open_web_intel.config as config_module
 
         config_file = tmp_path / "config.yaml"
         config_file.write_text("secret: too-long\n", encoding="utf-8")
@@ -268,7 +268,7 @@ class TestConfig:
         def fail_dump(*args, **kwargs):
             raise RuntimeError("simulated write failure")
 
-        monkeypatch.setattr("agent_reach.config.yaml.safe_dump", fail_dump)
+        monkeypatch.setattr("open_web_intel.config.yaml.safe_dump", fail_dump)
         with pytest.raises(RuntimeError, match="simulated"):
             config.set("new_key", "new_value")
 
@@ -290,7 +290,7 @@ class TestConfig:
             observed["dir"] = kwargs.get("dir")
             return real_mkstemp(*args, **kwargs)
 
-        monkeypatch.setattr("agent_reach.config.tempfile.mkstemp", spy_mkstemp)
+        monkeypatch.setattr("open_web_intel.config.tempfile.mkstemp", spy_mkstemp)
         config.set("key", "value")
 
         assert observed["dir"] == str(config_file.parent)

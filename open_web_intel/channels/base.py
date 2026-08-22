@@ -18,7 +18,7 @@ list (or a user override) switches the serving backend without rewriting code.
 channel right now, or ``None`` when nothing is provably usable. A binary merely
 existing on PATH is not proof of health — a stale venv shim passes
 ``shutil.which`` but cannot execute, so channels probe a real command before
-claiming a backend active (see :mod:`agent_reach.probe`).
+claiming a backend active (see :mod:`open_web_intel.probe`).
 """
 
 from abc import ABC, abstractmethod

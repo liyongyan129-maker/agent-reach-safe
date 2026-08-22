@@ -9,8 +9,8 @@ from argparse import Namespace
 
 import pytest
 
-from agent_reach import cli
-from agent_reach.utils import paths
+from open_web_intel import cli
+from open_web_intel.utils import paths
 
 
 @pytest.mark.skipif(os.name == "nt", reason="POSIX permission semantics")
@@ -47,7 +47,7 @@ def test_ytdlp_config_write_refuses_target_symlink(
 ):
     import shutil
 
-    import agent_reach.utils.paths as paths
+    import open_web_intel.utils.paths as paths
 
     monkeypatch.setattr(paths.sys, "platform", "darwin")
     monkeypatch.setattr(
@@ -95,11 +95,11 @@ def test_safe_install_with_proxy_makes_no_persistent_writes(
 
     monkeypatch.setattr(cli, "_install_system_deps_safe", lambda: None)
     monkeypatch.setattr(
-        "agent_reach.doctor.check_all",
+        "open_web_intel.doctor.check_all",
         lambda config: observed_configs.append(config) or {},
     )
     monkeypatch.setattr(
-        "agent_reach.doctor.format_report",
+        "open_web_intel.doctor.format_report",
         lambda _results: "report",
     )
     monkeypatch.setattr(
@@ -122,7 +122,7 @@ def test_safe_install_with_proxy_makes_no_persistent_writes(
     assert len(observed_configs) == 1
     assert observed_configs[0].read_only is True
     assert skill_calls == []
-    assert not (isolated_home / ".agent-reach").exists()
+    assert not (isolated_home / ".open-web-intel").exists()
     output = capsys.readouterr().out
     assert "SAFE MODE" in output
     assert "Would save network proxy" in output
@@ -141,20 +141,20 @@ def test_install_is_safe_by_default(isolated_home, monkeypatch, capsys):
         "_install_skill",
         lambda: pytest.fail("default install must not register agent skills"),
     )
-    monkeypatch.setattr("agent_reach.doctor.check_all", lambda _config: {})
+    monkeypatch.setattr("open_web_intel.doctor.check_all", lambda _config: {})
     monkeypatch.setattr(
-        "agent_reach.doctor.format_report",
+        "open_web_intel.doctor.format_report",
         lambda _results: "report",
     )
     monkeypatch.setattr(
         cli.sys,
         "argv",
-        ["agent-reach", "install", "--env", "local"],
+        ["open-web-intel", "install", "--env", "local"],
     )
 
     cli.main()
 
-    assert not (isolated_home / ".agent-reach").exists()
+    assert not (isolated_home / ".open-web-intel").exists()
     output = capsys.readouterr().out
     assert "SAFE MODE" in output
     assert "No changes were made" in output
@@ -176,15 +176,15 @@ def test_install_system_flag_explicitly_enables_writes(
         "_install_skill",
         lambda: calls.append("skill"),
     )
-    monkeypatch.setattr("agent_reach.doctor.check_all", lambda _config: {})
+    monkeypatch.setattr("open_web_intel.doctor.check_all", lambda _config: {})
     monkeypatch.setattr(
-        "agent_reach.doctor.format_report",
+        "open_web_intel.doctor.format_report",
         lambda _results: "report",
     )
     monkeypatch.setattr(
         cli.sys,
         "argv",
-        ["agent-reach", "install", "--env", "local", "--system"],
+        ["open-web-intel", "install", "--env", "local", "--system"],
     )
 
     cli.main()
@@ -200,15 +200,15 @@ def test_install_system_exits_nonzero_when_core_steps_fail(
     monkeypatch.setattr(cli, "_configure_logging", lambda _verbose=False: None)
     monkeypatch.setattr(cli, "_install_system_deps", lambda: False)
     monkeypatch.setattr(cli, "_install_skill", lambda: None)
-    monkeypatch.setattr("agent_reach.doctor.check_all", lambda _config: {})
+    monkeypatch.setattr("open_web_intel.doctor.check_all", lambda _config: {})
     monkeypatch.setattr(
-        "agent_reach.doctor.format_report",
+        "open_web_intel.doctor.format_report",
         lambda _results: "report",
     )
     monkeypatch.setattr(
         cli.sys,
         "argv",
-        ["agent-reach", "install", "--env", "local", "--system"],
+        ["open-web-intel", "install", "--env", "local", "--system"],
     )
 
     with pytest.raises(SystemExit) as exc:
@@ -227,16 +227,16 @@ def test_install_system_exits_nonzero_when_requested_channel_fails(
     monkeypatch.setattr(cli, "_install_system_deps", lambda: True)
     monkeypatch.setattr(cli, "_install_bili_deps", lambda: False)
     monkeypatch.setattr(cli, "_install_skill", lambda: True)
-    monkeypatch.setattr("agent_reach.doctor.check_all", lambda _config: {})
+    monkeypatch.setattr("open_web_intel.doctor.check_all", lambda _config: {})
     monkeypatch.setattr(
-        "agent_reach.doctor.format_report",
+        "open_web_intel.doctor.format_report",
         lambda _results: "report",
     )
     monkeypatch.setattr(
         cli.sys,
         "argv",
         [
-            "agent-reach",
+            "open-web-intel",
             "install",
             "--env",
             "local",
@@ -258,15 +258,15 @@ def test_install_system_exits_nonzero_when_skill_install_fails(
     monkeypatch.setattr(cli, "_configure_logging", lambda _verbose=False: None)
     monkeypatch.setattr(cli, "_install_system_deps", lambda: True)
     monkeypatch.setattr(cli, "_install_skill", lambda: False)
-    monkeypatch.setattr("agent_reach.doctor.check_all", lambda _config: {})
+    monkeypatch.setattr("open_web_intel.doctor.check_all", lambda _config: {})
     monkeypatch.setattr(
-        "agent_reach.doctor.format_report",
+        "open_web_intel.doctor.format_report",
         lambda _results: "report",
     )
     monkeypatch.setattr(
         cli.sys,
         "argv",
-        ["agent-reach", "install", "--env", "local", "--system"],
+        ["open-web-intel", "install", "--env", "local", "--system"],
     )
 
     with pytest.raises(SystemExit) as exc:

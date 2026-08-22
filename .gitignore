@@ -6,7 +6,7 @@ __pycache__/
 dist/
 build/
 .env
-.agent-reach/
+.open-web-intel/
 *.log
 
 # Claude Code personal permission settings — local only, never commit

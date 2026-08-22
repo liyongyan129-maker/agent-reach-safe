@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-from agent_reach.probe import probe_command
-from agent_reach.utils.paths import (
+from open_web_intel.probe import probe_command
+from open_web_intel.utils.paths import (
     PrivatePathError,
     read_small_text_no_follow,
 )
@@ -88,7 +88,7 @@ def _explicit_github_credentials(config) -> bool:
     try:
         return bool(config.get("github_token"))
     except Exception as exc:
-        raise GitHubConfigError("agent_reach 的 GitHub 配置无法读取") from exc
+        raise GitHubConfigError("open_web_intel 的 GitHub 配置无法读取") from exc
 
 
 class GitHubChannel(Channel):
@@ -98,7 +98,7 @@ class GitHubChannel(Channel):
     tier = 0
 
     def can_handle(self, url: str) -> bool:
-        from agent_reach.utils.url import host_matches
+        from open_web_intel.utils.url import host_matches
 
         return host_matches(url, "github.com")
 

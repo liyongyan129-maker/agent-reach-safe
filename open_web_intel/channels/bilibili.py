@@ -10,7 +10,7 @@ bili-cli keeps working.
 import json
 import urllib.request
 
-from agent_reach.probe import probe_command
+from open_web_intel.probe import probe_command
 
 from .base import Channel
 
@@ -37,7 +37,7 @@ class BilibiliChannel(Channel):
     tier = 1
 
     def can_handle(self, url: str) -> bool:
-        from agent_reach.utils.url import host_matches
+        from open_web_intel.utils.url import host_matches
 
         return host_matches(url, "bilibili.com", "b23.tv")
 

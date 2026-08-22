@@ -4,8 +4,8 @@
 import re
 import shutil
 
-from agent_reach.probe import probe_command
-from agent_reach.utils.paths import (
+from open_web_intel.probe import probe_command
+from open_web_intel.utils.paths import (
     PrivatePathError,
     get_ytdlp_config_path,
     read_small_text_no_follow,
@@ -40,7 +40,7 @@ class YouTubeChannel(Channel):
     tier = 0
 
     def can_handle(self, url: str) -> bool:
-        from agent_reach.utils.url import host_matches
+        from open_web_intel.utils.url import host_matches
 
         return host_matches(url, "youtube.com", "youtu.be")
 
@@ -68,7 +68,7 @@ class YouTubeChannel(Channel):
         if not has_js:
             return "warn", (
                 "yt-dlp 已安装但缺少 JS runtime（YouTube 必须）。\n"
-                "  安装 Node.js 或 deno，然后运行：agent-reach install --system"
+                "  安装 Node.js 或 deno，然后运行：open-web-intel install --system"
             )
 
         # Deno works out of the box; Node needs an explicit --js-runtimes config.

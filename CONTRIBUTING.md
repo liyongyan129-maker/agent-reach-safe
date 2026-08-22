@@ -18,7 +18,7 @@ pip install -c constraints.txt -e ".[dev]"
 ## 代码规范
 
 - Python 3.10+，带类型标注
-- 每个渠道是 `agent_reach/channels/` 下的单个文件，继承 `BaseChannel`
+- 每个渠道是 `open_web_intel/channels/` 下的单个文件，继承 `BaseChannel`
 - 渠道契约：必须实现 `can_handle(url)` 和 `check(config)`
 - 使用 `loguru` 记录日志、`rich` 输出 CLI
 
@@ -29,10 +29,10 @@ pip install -c constraints.txt -e ".[dev]"
 pytest tests/ -v
 
 # 代码风格
-ruff check agent_reach tests
+ruff check open_web_intel tests
 
 # 类型检查
-mypy agent_reach
+mypy open_web_intel
 ```
 
 ## 提交流程

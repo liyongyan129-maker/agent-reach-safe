@@ -23,8 +23,8 @@ pip install -c constraints.txt -e '.[dev]'
 
 ```bash
 pytest -q
-ruff check agent_reach tests
-mypy agent_reach
+ruff check open_web_intel tests
+mypy open_web_intel
 ```
 
 5. Open PR with dependency and validation notes.

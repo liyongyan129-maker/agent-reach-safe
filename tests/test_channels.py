@@ -6,9 +6,9 @@ import shutil
 import subprocess
 from urllib.error import URLError
 
-from agent_reach.channels import get_all_channels, get_channel
-from agent_reach.channels.bilibili import BilibiliChannel
-from agent_reach.channels.v2ex import V2EXChannel
+from open_web_intel.channels import get_all_channels, get_channel
+from open_web_intel.channels.bilibili import BilibiliChannel
+from open_web_intel.channels.v2ex import V2EXChannel
 
 
 class TestChannelRegistry:
@@ -332,7 +332,7 @@ class TestBilibiliChannel:
 
     @staticmethod
     def _isolate(monkeypatch, api_ok=False):
-        import agent_reach.channels.bilibili as bilibili_mod
+        import open_web_intel.channels.bilibili as bilibili_mod
         monkeypatch.setattr(bilibili_mod, "_search_api_ok", lambda: api_ok)
 
     def test_bili_cli_ok_is_active_backend(self, monkeypatch):
@@ -415,7 +415,7 @@ class TestYouTubeChannel:
             raise FileNotFoundError(cmd[0])
 
         monkeypatch.setattr(subprocess, "run", fake_run)
-        from agent_reach.channels.youtube import YouTubeChannel
+        from open_web_intel.channels.youtube import YouTubeChannel
         ch = YouTubeChannel()
         status, msg = ch.check()
         assert status == "error"
@@ -434,7 +434,7 @@ class TestGitHubChannel:
             raise FileNotFoundError(cmd[0])
 
         monkeypatch.setattr(subprocess, "run", fake_run)
-        from agent_reach.channels.github import GitHubChannel
+        from open_web_intel.channels.github import GitHubChannel
         ch = GitHubChannel()
         status, msg = ch.check()
         assert status == "error"
@@ -456,7 +456,7 @@ class TestGitHubChannel:
             return subprocess.CompletedProcess(cmd, 0, "gh version 2.92.0", "")
 
         monkeypatch.setattr(subprocess, "run", fake_run)
-        from agent_reach.channels.github import GitHubChannel
+        from open_web_intel.channels.github import GitHubChannel
         ch = GitHubChannel()
         status, msg = ch.check()
         assert status == "warn"
@@ -478,7 +478,7 @@ class TestGitHubChannel:
             return subprocess.CompletedProcess(cmd, 0, "gh version 2.92.0", "")
 
         monkeypatch.setattr(subprocess, "run", fake_run)
-        from agent_reach.channels.github import GitHubChannel
+        from open_web_intel.channels.github import GitHubChannel
         ch = GitHubChannel()
         status, msg = ch.check()
         assert status == "warn"
@@ -507,7 +507,7 @@ class TestGitHubChannel:
             ),
         )
 
-        from agent_reach.channels.github import GitHubChannel
+        from open_web_intel.channels.github import GitHubChannel
 
         status, message = GitHubChannel().check()
 
@@ -541,7 +541,7 @@ class TestGitHubChannel:
             ),
         )
 
-        from agent_reach.channels.github import GitHubChannel
+        from open_web_intel.channels.github import GitHubChannel
 
         channel = GitHubChannel()
         status, message = channel.check()
@@ -556,7 +556,7 @@ class TestRSSChannel:
     """can_handle URL patterns + the three check() branches (ok / off / error)."""
 
     def test_can_handle_feed_urls(self):
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         assert ch.can_handle("https://example.com/feed")
         assert ch.can_handle("https://example.com/rss")
@@ -565,13 +565,13 @@ class TestRSSChannel:
         assert ch.can_handle("https://example.com/index.atom")
 
     def test_can_handle_is_case_insensitive(self):
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         assert ch.can_handle("https://example.com/FEED")
         assert ch.can_handle("https://example.com/Atom.XML")
 
     def test_can_handle_rejects_non_feed_urls(self):
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         assert not ch.can_handle("https://github.com/user/repo")
         assert not ch.can_handle("https://example.com/blog/post-1")
@@ -582,7 +582,7 @@ class TestRSSChannel:
         import types
 
         monkeypatch.setitem(sys.modules, "feedparser", types.ModuleType("feedparser"))
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         status, msg = ch.check()
         assert status == "ok"
@@ -594,7 +594,7 @@ class TestRSSChannel:
 
         # None in sys.modules makes `import feedparser` raise ImportError
         monkeypatch.setitem(sys.modules, "feedparser", None)
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         status, msg = ch.check()
         assert status == "off"
@@ -613,7 +613,7 @@ class TestRSSChannel:
             return real_import(name, *args, **kwargs)
 
         monkeypatch.setattr(builtins, "__import__", crashing_import)
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         status, msg = ch.check()
         assert status == "error"
@@ -624,7 +624,7 @@ class TestRSSChannel:
         """A previously healthy instance must not keep a stale active_backend."""
         import sys
 
-        from agent_reach.channels.rss import RSSChannel
+        from open_web_intel.channels.rss import RSSChannel
         ch = RSSChannel()
         ch.active_backend = "feedparser"  # pretend an earlier check() succeeded
         monkeypatch.setitem(sys.modules, "feedparser", None)

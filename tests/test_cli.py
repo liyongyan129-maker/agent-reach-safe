@@ -7,15 +7,15 @@ from unittest.mock import patch
 import pytest
 import requests
 
-import agent_reach.cli as cli
-from agent_reach.cli import main
-from agent_reach.config import Config
+import open_web_intel.cli as cli
+from open_web_intel.cli import main
+from open_web_intel.config import Config
 
 
 class TestCLI:
     def test_version(self, capsys):
         with pytest.raises(SystemExit) as exc_info:
-            with patch("sys.argv", ["agent-reach", "version"]):
+            with patch("sys.argv", ["open-web-intel", "version"]):
                 main()
         assert exc_info.value.code == 0
         captured = capsys.readouterr()
@@ -23,13 +23,13 @@ class TestCLI:
 
     def test_no_command_shows_help(self, capsys):
         with pytest.raises(SystemExit) as exc_info:
-            with patch("sys.argv", ["agent-reach"]):
+            with patch("sys.argv", ["open-web-intel"]):
                 main()
         assert exc_info.value.code == 0
 
     def test_doctor_runs(self, capsys):
         with patch(
-            "agent_reach.doctor.check_all",
+            "open_web_intel.doctor.check_all",
             return_value={
                 "web": {
                     "status": "ok",
@@ -41,9 +41,9 @@ class TestCLI:
                 }
             },
         ), patch(
-            "agent_reach.doctor.format_report",
+            "open_web_intel.doctor.format_report",
             return_value="OpenWebIntel\n✅ 网页可用",
-        ), patch("sys.argv", ["agent-reach", "doctor"]):
+        ), patch("sys.argv", ["open-web-intel", "doctor"]):
             main()
         captured = capsys.readouterr()
         assert "OpenWebIntel" in captured.out
@@ -52,7 +52,7 @@ class TestCLI:
     def test_doctor_is_read_only_and_never_installs_skill(
         self, monkeypatch, tmp_path, capsys
     ):
-        skill_dir = tmp_path / ".agents" / "skills" / "agent-reach"
+        skill_dir = tmp_path / ".agents" / "skills" / "open-web-intel"
         skill_dir.mkdir(parents=True)
         skill_file = skill_dir / "SKILL.md"
         custom_content = "# custom OpenWebIntel skill\n"
@@ -63,11 +63,11 @@ class TestCLI:
             "expanduser",
             lambda p: p.replace("~", str(tmp_path)),
         )
-        config_dir = tmp_path / ".agent-reach"
+        config_dir = tmp_path / ".open-web-intel"
         monkeypatch.setattr(Config, "CONFIG_DIR", config_dir)
         monkeypatch.setattr(Config, "CONFIG_FILE", config_dir / "config.yaml")
-        monkeypatch.setattr("agent_reach.doctor.check_all", lambda config: {})
-        monkeypatch.setattr("agent_reach.doctor.format_report", lambda results: "report")
+        monkeypatch.setattr("open_web_intel.doctor.check_all", lambda config: {})
+        monkeypatch.setattr("open_web_intel.doctor.format_report", lambda results: "report")
         install_calls = []
         monkeypatch.setattr(
             cli,
@@ -160,7 +160,7 @@ class TestCheckUpdateRetry:
         assert cli._classify_github_response_error(R()) == "rate_limit"
 
     def test_check_update_reports_classified_error(self, capsys):
-        with patch("agent_reach.cli._github_get_with_retry", return_value=(None, "timeout", 3)):
+        with patch("open_web_intel.cli._github_get_with_retry", return_value=(None, "timeout", 3)):
             result = cli._cmd_check_update()
 
         captured = capsys.readouterr()
@@ -198,7 +198,7 @@ class TestWatchVersionCompare:
 
         monkeypatch.setattr(cli, "_github_get_with_retry", lambda *a, **k: (R(), None, 1))
         monkeypatch.setattr(
-            "agent_reach.doctor.check_all",
+            "open_web_intel.doctor.check_all",
             lambda config: {"web": {"status": "ok", "name": "任意网页（本地抓取）", "message": "ok",
                             "tier": 0, "backends": ["本地抓取 (urllib)"], "active_backend": "本地抓取 (urllib)"}},
         )

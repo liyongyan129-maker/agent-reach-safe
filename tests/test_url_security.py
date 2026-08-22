@@ -2,11 +2,11 @@
 
 import pytest
 
-from agent_reach.channels.bilibili import BilibiliChannel
-from agent_reach.channels.github import GitHubChannel
-from agent_reach.channels.v2ex import V2EXChannel
-from agent_reach.channels.youtube import YouTubeChannel
-from agent_reach.utils.url import host_matches
+from open_web_intel.channels.bilibili import BilibiliChannel
+from open_web_intel.channels.github import GitHubChannel
+from open_web_intel.channels.v2ex import V2EXChannel
+from open_web_intel.channels.youtube import YouTubeChannel
+from open_web_intel.utils.url import host_matches
 
 
 @pytest.mark.parametrize(

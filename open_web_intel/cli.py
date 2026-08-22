@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-agent_reach CLI — installer, doctor, and configuration tool.
+open_web_intel CLI — installer, doctor, and configuration tool.
 
 Usage:
-    agent-reach install --env=auto
-    agent-reach doctor
-    agent-reach configure github-token
-    agent-reach setup
+    open-web-intel install --env=auto
+    open-web-intel doctor
+    open-web-intel configure github-token
+    open-web-intel setup
 """
 
 import argparse
@@ -15,7 +15,7 @@ import os
 import sys
 import time
 
-from agent_reach import __version__
+from open_web_intel import __version__
 
 #: GitHub repository used by check-update / watch. Change this before release.
 _GITHUB_REPO = "liyongyan129-maker/open-web-intel-agent"
@@ -60,7 +60,7 @@ def main():
     _ensure_utf8_console()
 
     parser = argparse.ArgumentParser(
-        prog="agent-reach",
+        prog="open-web-intel",
         description="Safe, local-first internet access for AI agents",
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Show debug logs")
@@ -134,7 +134,7 @@ def main():
 
     # ── uninstall ──
     p_uninstall = sub.add_parser(
-        "uninstall", help="Remove all agent_reach config, tokens, and skill files"
+        "uninstall", help="Remove all open_web_intel config, tokens, and skill files"
     )
     p_uninstall.add_argument(
         "--dry-run",
@@ -144,7 +144,7 @@ def main():
     p_uninstall.add_argument(
         "--keep-config",
         action="store_true",
-        help="Remove skill files only, keep ~/.agent-reach/ config and tokens",
+        help="Remove skill files only, keep ~/.open-web-intel/ config and tokens",
     )
 
     # ── skill ──
@@ -203,8 +203,8 @@ def main():
 
 def _cmd_install(args):
     """One-shot deterministic installer."""
-    from agent_reach.config import Config
-    from agent_reach.doctor import check_all, format_report
+    from open_web_intel.config import Config
+    from open_web_intel.doctor import check_all, format_report
 
     safe_mode = getattr(args, "safe", False) or not getattr(args, "system", False)
     dry_run = args.dry_run
@@ -224,7 +224,7 @@ def _cmd_install(args):
         supported = ", ".join(sorted(supported_channels | {"all"}))
         unknown = ", ".join(sorted(unknown_channels))
         print(
-            f"agent-reach install: error: unknown channel(s): {unknown}. "
+            f"open-web-intel install: error: unknown channel(s): {unknown}. "
             f"Supported: {supported}",
             file=sys.stderr,
         )
@@ -328,7 +328,7 @@ def _cmd_install(args):
 
 
 def _install_skill(force: bool = True):
-    """Install agent_reach as an agent skill for supported agent clients."""
+    """Install open_web_intel as an agent skill for supported agent clients."""
     import importlib.resources
     import shutil
 
@@ -338,7 +338,7 @@ def _install_skill(force: bool = True):
 
     def _skill_resource_name() -> str:
         locale_candidates = (
-            os.environ.get("AGENT_REACH_LANG", ""),
+            os.environ.get("OPEN_WEB_INTEL_LANG", ""),
             os.environ.get("LC_ALL", ""),
             os.environ.get("LC_MESSAGES", ""),
             os.environ.get("LANG", ""),
@@ -366,7 +366,7 @@ def _install_skill(force: bool = True):
             os.makedirs(target, exist_ok=True)
 
             try:
-                skill_pkg = importlib.resources.files("agent_reach").joinpath("skill")
+                skill_pkg = importlib.resources.files("open_web_intel").joinpath("skill")
                 skill_md = _read_skill_markdown(skill_pkg)
             except Exception:
                 from pathlib import Path
@@ -416,7 +416,7 @@ def _install_skill(force: bool = True):
     installed = False
     for skill_dir, platform_name in skill_dirs:
         if os.path.isdir(skill_dir):
-            target = os.path.join(skill_dir, "agent-reach")
+            target = os.path.join(skill_dir, "open-web-intel")
             status = _copy_skill_dir(target)
             if status:
                 if status == "preserved":
@@ -429,7 +429,7 @@ def _install_skill(force: bool = True):
                 installed = True
 
     if not installed:
-        target = os.path.expanduser("~/.agents/skills/agent-reach")
+        target = os.path.expanduser("~/.agents/skills/open-web-intel")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         status = _copy_skill_dir(target)
         if status == "preserved":
@@ -451,17 +451,17 @@ def _uninstall_skill():
     import shutil
 
     skill_dirs = [
-        ("~/.config/opencode/skills/agent-reach", "OpenCode"),
-        ("~/.openclaw/skills/agent-reach", "OpenClaw"),
-        ("~/.claude/skills/agent-reach", "Claude Code"),
-        ("~/.agents/skills/agent-reach", "Agent"),
+        ("~/.config/opencode/skills/open-web-intel", "OpenCode"),
+        ("~/.openclaw/skills/open-web-intel", "OpenClaw"),
+        ("~/.claude/skills/open-web-intel", "Claude Code"),
+        ("~/.agents/skills/open-web-intel", "Agent"),
     ]
 
     openclaw_home = os.environ.get("OPENCLAW_HOME")
     if openclaw_home:
         skill_dirs.insert(
             0,
-            (os.path.join(openclaw_home, ".openclaw", "skills", "agent-reach"), "OpenClaw"),
+            (os.path.join(openclaw_home, ".openclaw", "skills", "open-web-intel"), "OpenClaw"),
         )
 
     removed = False
@@ -600,11 +600,11 @@ def _install_system_deps():
     if shutil.which("deno"):
         print("  ✅ yt-dlp can use the installed Deno JS runtime")
     elif shutil.which("node"):
-        from agent_reach.channels.youtube import (
+        from open_web_intel.channels.youtube import (
             _JS_RUNTIMES_SUPPORTED_FROM,
             _parse_ytdlp_version,
         )
-        from agent_reach.utils.paths import (
+        from open_web_intel.utils.paths import (
             PrivatePathError,
             atomic_write_private_text,
             get_ytdlp_config_path,
@@ -830,12 +830,12 @@ def _read_configure_value(args) -> str:
 
 def _cmd_configure(args):
     """Set a config value."""
-    from agent_reach.config import Config
+    from open_web_intel.config import Config
 
     config = Config()
 
     if not args.key:
-        print("Usage: agent-reach configure <key> [--stdin]")
+        print("Usage: open-web-intel configure <key> [--stdin]")
         print("   Omit the value to enter it through a hidden prompt.")
         return
 
@@ -853,10 +853,10 @@ def _cmd_configure(args):
 
 
 def _cmd_uninstall(args):
-    """Remove all agent_reach config, tokens, and skill files."""
+    """Remove all open_web_intel config, tokens, and skill files."""
     import shutil
 
-    from agent_reach.utils.paths import home_dir
+    from open_web_intel.utils.paths import home_dir
 
     dry_run = args.dry_run
     keep_config = args.keep_config
@@ -871,8 +871,8 @@ def _cmd_uninstall(args):
 
     removed_any = False
 
-    # ── 1. Config directory (~/.agent-reach/) ──
-    config_dir = home_dir() / ".agent-reach"
+    # ── 1. Config directory (~/.open-web-intel/) ──
+    config_dir = home_dir() / ".open-web-intel"
     if not keep_config:
         if os.path.isdir(config_dir):
             if dry_run:
@@ -892,10 +892,10 @@ def _cmd_uninstall(args):
 
     # ── 2. Skill files ──
     skill_dirs = [
-        ("~/.config/opencode/skills/agent-reach", "OpenCode"),
-        ("~/.openclaw/skills/agent-reach", "OpenClaw"),
-        ("~/.claude/skills/agent-reach", "Claude Code"),
-        ("~/.agents/skills/agent-reach", "Agent"),
+        ("~/.config/opencode/skills/open-web-intel", "OpenCode"),
+        ("~/.openclaw/skills/open-web-intel", "OpenClaw"),
+        ("~/.claude/skills/open-web-intel", "Claude Code"),
+        ("~/.agents/skills/open-web-intel", "Agent"),
     ]
 
     for skill_path_template, platform_name in skill_dirs:
@@ -925,16 +925,16 @@ def _cmd_uninstall(args):
         )
 
     print()
-    print("Optional: remove the agent_reach Python package itself:")
-    print("  pip uninstall agent-reach")
+    print("Optional: remove the open_web_intel Python package itself:")
+    print("  pip uninstall open-web-intel")
     print()
-    print("Optional: remove tools installed by agent_reach:")
+    print("Optional: remove tools installed by open_web_intel:")
     print("  pipx uninstall bilibili-cli")
 
 
 def _cmd_doctor(args=None):
-    from agent_reach.config import Config
-    from agent_reach.doctor import check_all, format_report
+    from open_web_intel.config import Config
+    from open_web_intel.doctor import check_all, format_report
 
     config = Config(read_only=True)
     results = check_all(config)
@@ -955,7 +955,7 @@ def _cmd_doctor(args=None):
 def _cmd_setup():
     import getpass
 
-    from agent_reach.config import Config
+    from open_web_intel.config import Config
 
     config = Config()
     print()
@@ -980,7 +980,7 @@ def _cmd_setup():
 
     print("=" * 40)
     print(f"✅ 配置已保存到 {config.config_path}")
-    print("运行 agent-reach doctor 查看完整状态")
+    print("运行 open-web-intel doctor 查看完整状态")
     print()
 
 
@@ -1163,8 +1163,8 @@ def _cmd_check_update():
 
 def _cmd_watch():
     """Quick health check + update check, designed for scheduled tasks."""
-    from agent_reach.config import Config
-    from agent_reach.doctor import check_all
+    from open_web_intel.config import Config
+    from open_web_intel.doctor import check_all
 
     config = Config(read_only=True)
     issues = []

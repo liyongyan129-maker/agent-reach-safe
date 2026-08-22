@@ -31,7 +31,7 @@
 
 ### 安全
 
-- 凭据本地存储（`~/.agent-reach/config.yaml`，权限 600）
+- 凭据本地存储（`~/.open-web-intel/config.yaml`，权限 600）
 - 本地抓取带 SSRF 防护（拒绝内网 IP、localhost、云 metadata 地址）
 - 默认安全：安装只读，显式 `--system` 才写系统
 - 不支持任何需要登录 Cookie 的平台

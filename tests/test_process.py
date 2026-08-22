@@ -1,4 +1,4 @@
-from agent_reach.utils.process import utf8_subprocess_env
+from open_web_intel.utils.process import utf8_subprocess_env
 
 
 def test_utf8_subprocess_env_forces_python_utf8():

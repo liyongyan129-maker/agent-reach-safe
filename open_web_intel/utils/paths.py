@@ -18,7 +18,7 @@ def home_dir() -> Path:
     """Return the explicit HOME first, including on Windows.
 
     Windows' ``expanduser("~")`` ignores HOME and resolves USERPROFILE.
-    agent_reach uses HOME as an isolation boundary in tests, containers and
+    open_web_intel uses HOME as an isolation boundary in tests, containers and
     managed agent environments, so credential paths must honor it consistently.
     """
     explicit_home = os.environ.get("HOME")
