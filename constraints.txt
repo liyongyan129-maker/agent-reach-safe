@@ -1,4 +1,4 @@
-# agent-reach tested dependency set
+# OpenWebIntel tested dependency set
 # Usage:
 #   pip install -c constraints.txt -e .[dev]
 

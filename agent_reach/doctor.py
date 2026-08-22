@@ -57,7 +57,7 @@ def _name_msg(result: dict, escape) -> str:
 def format_report(results: Dict[str, dict]) -> str:
     """Format results as a readable Rich-markup text report."""
     lines = [
-        "[bold cyan]Agent Reach 状态[/bold cyan]",
+        "[bold cyan]OpenWebIntel 状态[/bold cyan]",
         "[cyan]" + "=" * 40 + "[/cyan]",
         "图例：[green]✅[/green] 可用  [yellow][!][/yellow] 已装但需配置/登录  [red][X][/red] 未安装",
     ]

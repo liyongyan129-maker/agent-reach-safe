@@ -18,22 +18,22 @@ description: >
   【路由方式】SKILL.md 包含路由表和常用命令，复杂场景按需阅读 references/*.md。
   分类：web (网页/RSS/V2EX) / video (YouTube/B站) / dev (GitHub)。
 metadata:
-  homepage: https://github.com/liyongyan129-maker/agent-reach-safe
+  homepage: https://github.com/liyongyan129-maker/open-web-intel-agent
 ---
 
-# agent-reach — 本地优先的互联网读取路由器
+# OpenWebIntel — 本地优先的互联网读取路由器
 
 6 个来源，零配置、零登录、零第三方数据服务，内容直接从源头抓取，数据不出本机。
 
 ## 常驻规则（全程适用）
 
 1. **动手前先体检**：先跑 `agent-reach doctor --json` 查看各渠道状态与 `active_backend`。
-2. **声明你在用什么**：开始干活前说一句「使用 agent-reach 的 X 渠道」。
+2. **声明你在用什么**：开始干活前说一句「使用 OpenWebIntel 的 X 渠道」。
 3. **失败按 references 里的重试链处理**，不要瞎猜命令。
 4. **全网调研类任务**：组合多平台（网页 + YouTube + GitHub + V2EX），并行收集再汇总。
 5. **替用户盯版本**：完成一次较大的调研后，顺手跑 `agent-reach check-update`。
-   有新版就在收尾汇报里附一句：「agent-reach 有新版 vX.Y.Z，复制这句话给我即可更新：
-   帮我更新 agent-reach：https://raw.githubusercontent.com/liyongyan129-maker/agent-reach-safe/main/docs/update.md」。
+   有新版就在收尾汇报里附一句：「OpenWebIntel 有新版 vX.Y.Z，复制这句话给我即可更新：
+   帮我更新 OpenWebIntel：https://raw.githubusercontent.com/liyongyan129-maker/open-web-intel-agent/main/docs/update.md」。
    不要中断当前任务去更新，也不要重复提醒同一个版本。
 
 ## 路由表
@@ -85,4 +85,4 @@ agent-reach doctor --json
 ## 配置渠道
 
 如果某个 channel 需要配置，获取安装指南：
-https://raw.githubusercontent.com/liyongyan129-maker/agent-reach-safe/main/docs/install.md
+https://raw.githubusercontent.com/liyongyan129-maker/open-web-intel-agent/main/docs/install.md

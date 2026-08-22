@@ -8,10 +8,10 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in agent-reach, please report 
+If you discover a security vulnerability in OpenWebIntel, please report 
 it responsibly by using GitHub's private security advisory feature:
 
-👉 **[Report a vulnerability](https://github.com/liyongyan129-maker/agent-reach-safe/security/advisories/new)**
+👉 **[Report a vulnerability](https://github.com/liyongyan129-maker/open-web-intel-agent/security/advisories/new)**
 
 Please do NOT open a public GitHub issue for security vulnerabilities.
 

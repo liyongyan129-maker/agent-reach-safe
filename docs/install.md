@@ -1,11 +1,11 @@
-# agent-reach — Installation Guide
+# OpenWebIntel — Installation Guide
 
 ## For Humans
 
 Copy this to your AI Agent:
 
 ```
-帮我安装 agent-reach：https://raw.githubusercontent.com/liyongyan129-maker/agent-reach-safe/main/docs/install.md
+帮我安装 OpenWebIntel：https://raw.githubusercontent.com/liyongyan129-maker/open-web-intel-agent/main/docs/install.md
 ```
 
 > 🛡️ **Safe by default:** `agent-reach install` only checks the machine and lists
@@ -18,9 +18,9 @@ Copy this to your AI Agent:
 
 ### Goal
 
-Install agent-reach and its upstream tools so your user's agent can read public
+Install OpenWebIntel and its upstream tools so your user's agent can read public
 internet content. After installation, you call the upstream tools directly
-(yt-dlp, gh, bili, feedparser, ...) — agent-reach is the installer, health
+(yt-dlp, gh, bili, feedparser, ...) — OpenWebIntel is the installer, health
 checker, and router, never a wrapper.
 
 ### ⚠️ Boundaries
@@ -34,7 +34,7 @@ checker, and router, never a wrapper.
 
 ### 📁 Directory Rules
 
-All agent-reach files go in dedicated directories — **never in the agent workspace**:
+All OpenWebIntel files go in dedicated directories — **never in the agent workspace**:
 
 | Purpose | Directory |
 |---------|-----------|
@@ -46,7 +46,7 @@ All agent-reach files go in dedicated directories — **never in the agent works
 
 ```bash
 # Recommended: pipx
-pipx install https://github.com/liyongyan129-maker/agent-reach-safe/archive/main.zip
+pipx install https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 agent-reach install --env=auto               # Read-only check (default)
 
 # After the user explicitly approves system changes:
@@ -57,7 +57,7 @@ agent-reach install --env=auto --system
 > ```bash
 > python3 -m venv ~/.agent-reach-venv
 > source ~/.agent-reach-venv/bin/activate
-> pip install https://github.com/liyongyan129-maker/agent-reach-safe/archive/main.zip
+> pip install https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 > agent-reach install --env=auto
 > ```
 

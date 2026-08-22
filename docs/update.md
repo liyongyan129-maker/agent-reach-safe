@@ -1,11 +1,11 @@
-# agent-reach — Update Guide
+# OpenWebIntel — Update Guide
 
 ## For Humans
 
 Copy this to your AI Agent:
 
 ```
-帮我更新 agent-reach：https://raw.githubusercontent.com/liyongyan129-maker/agent-reach-safe/main/docs/update.md
+帮我更新 OpenWebIntel：https://raw.githubusercontent.com/liyongyan129-maker/open-web-intel-agent/main/docs/update.md
 ```
 
 ---
@@ -14,7 +14,7 @@ Copy this to your AI Agent:
 
 ### Goal
 
-Update the agent-reach package, its upstream tools, and the registered skill.
+Update the OpenWebIntel package, its upstream tools, and the registered skill.
 
 ### ⚠️ Boundaries
 
@@ -26,10 +26,10 @@ Update the agent-reach package, its upstream tools, and the registered skill.
 
 ```bash
 # pipx install
-pipx upgrade agent-reach || pipx install --force https://github.com/liyongyan129-maker/agent-reach-safe/archive/main.zip
+pipx upgrade agent-reach || pipx install --force https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 
 # Or plain pip / venv
-python -m pip install --upgrade https://github.com/liyongyan129-maker/agent-reach-safe/archive/main.zip
+python -m pip install --upgrade https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 ```
 
 ### Step 2: Update upstream tools

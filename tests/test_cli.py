@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tests for Agent Reach CLI."""
+"""Tests for OpenWebIntel CLI."""
 
 from argparse import Namespace
 from unittest.mock import patch
@@ -19,7 +19,7 @@ class TestCLI:
                 main()
         assert exc_info.value.code == 0
         captured = capsys.readouterr()
-        assert "Agent Reach v" in captured.out
+        assert "OpenWebIntel v" in captured.out
 
     def test_no_command_shows_help(self, capsys):
         with pytest.raises(SystemExit) as exc_info:
@@ -42,11 +42,11 @@ class TestCLI:
             },
         ), patch(
             "agent_reach.doctor.format_report",
-            return_value="Agent Reach\n✅ 网页可用",
+            return_value="OpenWebIntel\n✅ 网页可用",
         ), patch("sys.argv", ["agent-reach", "doctor"]):
             main()
         captured = capsys.readouterr()
-        assert "Agent Reach" in captured.out
+        assert "OpenWebIntel" in captured.out
         assert "✅" in captured.out
 
     def test_doctor_is_read_only_and_never_installs_skill(
@@ -55,7 +55,7 @@ class TestCLI:
         skill_dir = tmp_path / ".agents" / "skills" / "agent-reach"
         skill_dir.mkdir(parents=True)
         skill_file = skill_dir / "SKILL.md"
-        custom_content = "# custom Agent Reach skill\n"
+        custom_content = "# custom OpenWebIntel skill\n"
         skill_file.write_text(custom_content, encoding="utf-8")
 
         monkeypatch.setattr(

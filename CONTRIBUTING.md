@@ -1,4 +1,4 @@
-# Contributing to agent-reach
+# Contributing to OpenWebIntel
 
 感谢你的兴趣！本文档说明如何参与贡献。
 
@@ -6,8 +6,8 @@
 
 ```bash
 # 克隆你的 fork
-git clone https://github.com/YOUR_USERNAME/agent-reach-safe.git
-cd agent-reach-safe
+git clone https://github.com/YOUR_USERNAME/open-web-intel-agent.git
+cd open-web-intel-agent
 
 # 安装开发依赖
 python -m venv .venv

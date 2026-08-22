@@ -1,5 +1,5 @@
 #!/bin/bash
-# Agent Reach clean-environment integration test.
+# OpenWebIntel clean-environment integration test.
 # Creates an isolated venv, installs this checkout, runs a read-only doctor,
 # then executes the repository test suite.
 
@@ -67,4 +67,4 @@ python -c 'import json,sys; data=json.load(open(sys.argv[1], encoding="utf-8"));
 echo "[5/5] Running repository tests"
 pytest "$REPO_ROOT/tests" -q
 
-echo "Agent Reach integration test passed"
+echo "OpenWebIntel integration test passed"

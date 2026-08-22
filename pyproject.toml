@@ -48,9 +48,9 @@ dev = [
 agent-reach = "agent_reach.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/liyongyan129-maker/agent-reach-safe"
-Repository = "https://github.com/liyongyan129-maker/agent-reach-safe"
-Issues = "https://github.com/liyongyan129-maker/agent-reach-safe/issues"
+Homepage = "https://github.com/liyongyan129-maker/open-web-intel-agent"
+Repository = "https://github.com/liyongyan129-maker/open-web-intel-agent"
+Issues = "https://github.com/liyongyan129-maker/open-web-intel-agent/issues"
 
 [build-system]
 requires = ["hatchling"]

@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="96" alt="agent-reach logo">
+  <img src="docs/assets/logo.svg" width="96" alt="OpenWebIntel logo">
 </p>
 
-<h1 align="center">👁️ agent-reach</h1>
+<h1 align="center">👁️ OpenWebIntel</h1>
 
 <p align="center"><strong>给 AI Agent 装上网能力 —— 零登录、零 Cookie、零第三方数据服务，数据不出本机。</strong></p>
 
 AI Agent 能写代码、改文档、管项目，但让它上网找点东西就抓瞎：看不了 YouTube 字幕、搜不了公开讨论、网页抓回来一堆 HTML 标签。市面上的解决方案要么要付费 API，要么要你交出账号 Cookie，要么把内容转发给第三方服务。
 
-`agent-reach` 走另一条路：**只读公开内容，直接从源头抓取，不经任何第三方中转，永不接触你的账号。**
+`OpenWebIntel` 走另一条路：**只读公开内容，直接从源头抓取，不经任何第三方中转，永不接触你的账号。**
 
 ---
 
@@ -40,7 +40,7 @@ AI Agent 能写代码、改文档、管项目，但让它上网找点东西就�
 
 ## 定位
 
-`agent-reach` 是**能力层（capability layer），不是包装层**。它负责三件事：
+`OpenWebIntel` 是**能力层（capability layer），不是包装层**。它负责三件事：
 
 1. **选型** — 每个平台挑一个最稳的免费/官方工具
 2. **安装** — 替你装好这些上游工具
@@ -55,7 +55,7 @@ AI Agent 能写代码、改文档、管项目，但让它上网找点东西就�
 复制这句话给你的 AI Agent（Claude Code、OpenClaw、Cursor 等）：
 
 ```
-帮我安装 agent-reach：https://raw.githubusercontent.com/liyongyan129-maker/agent-reach-safe/main/docs/install.md
+帮我安装 OpenWebIntel：https://raw.githubusercontent.com/liyongyan129-maker/open-web-intel-agent/main/docs/install.md
 ```
 
 就这一步。Agent 会自己完成剩下的所有事情。
@@ -113,7 +113,7 @@ curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1
 
 ```bash
 # 安装（推荐 pipx）
-pipx install https://github.com/liyongyan129-maker/agent-reach-safe/archive/main.zip
+pipx install https://github.com/liyongyan129-maker/open-web-intel-agent/archive/main.zip
 
 # 卸载
 agent-reach uninstall
@@ -123,10 +123,6 @@ pip uninstall agent-reach
 详见 [docs/install.md](docs/install.md) 和 [docs/update.md](docs/update.md)。
 
 ---
-
-## 致谢
-
-本项目基于 [Agent Reach](https://github.com/Panniantong/Agent-Reach)（MIT License，Copyright (c) 2025 Agent Eyes）改造而来。我们移除了所有依赖登录态 Cookie、浏览器会话桥接和第三方数据服务的渠道，只保留零登录、数据不出本机的部分，并重写了核心实现。
 
 ## License
 

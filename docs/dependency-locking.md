@@ -1,6 +1,6 @@
 # Dependency Locking Guide
 
-agent-reach uses `constraints.txt` as a reproducible dependency baseline.
+OpenWebIntel uses `constraints.txt` as a reproducible dependency baseline.
 
 ## Why
 

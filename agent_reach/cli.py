@@ -18,7 +18,7 @@ import time
 from agent_reach import __version__
 
 #: GitHub repository used by check-update / watch. Change this before release.
-_GITHUB_REPO = "liyongyan129-maker/agent-reach-safe"
+_GITHUB_REPO = "liyongyan129-maker/open-web-intel-agent"
 _MAX_CONFIGURE_VALUE_CHARS = 1024 * 1024
 _SENSITIVE_CONFIG_KEYS = {
     "proxy",
@@ -65,7 +65,7 @@ def main():
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Show debug logs")
     parser.add_argument(
-        "--version", action="version", version=f"Agent Reach v{__version__}"
+        "--version", action="version", version=f"OpenWebIntel v{__version__}"
     )
     sub = parser.add_subparsers(dest="command", help="Available commands")
 
@@ -177,7 +177,7 @@ def main():
         sys.exit(0)
 
     if args.command == "version":
-        print(f"Agent Reach v{__version__}")
+        print(f"OpenWebIntel v{__version__}")
         sys.exit(0)
 
     if args.command == "doctor":
@@ -236,7 +236,7 @@ def _cmd_install(args):
 
     config = Config(read_only=dry_run or safe_mode)
     print()
-    print("Agent Reach Installer")
+    print("OpenWebIntel Installer")
     print("=" * 40)
 
     if dry_run:
@@ -862,7 +862,7 @@ def _cmd_uninstall(args):
     keep_config = args.keep_config
 
     print()
-    print("Agent Reach Uninstaller")
+    print("OpenWebIntel Uninstaller")
     print("=" * 40)
 
     if dry_run:
@@ -919,7 +919,7 @@ def _cmd_uninstall(args):
         print("Dry run complete. No changes were made.")
     else:
         print(
-            "Agent Reach data removed."
+            "OpenWebIntel data removed."
             if removed_any
             else "Nothing to remove — already clean."
         )
@@ -959,7 +959,7 @@ def _cmd_setup():
 
     config = Config()
     print()
-    print("Agent Reach Setup")
+    print("OpenWebIntel Setup")
     print("=" * 40)
     print()
 
@@ -1080,7 +1080,7 @@ def _github_get_with_retry(url, timeout=10, retries=3, sleeper=time.sleep):
 
 _UPDATE_INSTRUCTIONS = (
     "更新方式（推荐，复制这句话给你的 AI Agent，会完整更新本体+上游工具+skill）：\n"
-    f"  帮我更新 agent-reach：https://raw.githubusercontent.com/{_GITHUB_REPO}/main/docs/update.md\n"
+    f"  帮我更新 OpenWebIntel：https://raw.githubusercontent.com/{_GITHUB_REPO}/main/docs/update.md\n"
     "仅更新本体（不含上游工具和 skill）：\n"
     f"  pip install --upgrade https://github.com/{_GITHUB_REPO}/archive/main.zip"
 )
@@ -1196,10 +1196,10 @@ def _cmd_watch():
             release_body = data.get("body", "")
 
     if not issues and not update_available:
-        print(f"Agent Reach: 全部正常 ({ok}/{total} 渠道可用，v{__version__} 已是最新)")
+        print(f"OpenWebIntel: 全部正常 ({ok}/{total} 渠道可用，v{__version__} 已是最新)")
         return
 
-    print("Agent Reach 监控报告")
+    print("OpenWebIntel 监控报告")
     print("=" * 40)
     print(f"版本: v{__version__}  |  渠道: {ok}/{total}")
 
@@ -1215,7 +1215,7 @@ def _cmd_watch():
             for line in release_body.strip().split("\n")[:10]:
                 print(f"    {line}")
         print("  更新（一句话发给 Agent 即可完整更新）：")
-        print(f"    帮我更新 agent-reach：https://raw.githubusercontent.com/{_GITHUB_REPO}/main/docs/update.md")
+        print(f"    帮我更新 OpenWebIntel：https://raw.githubusercontent.com/{_GITHUB_REPO}/main/docs/update.md")
 
 
 if __name__ == "__main__":

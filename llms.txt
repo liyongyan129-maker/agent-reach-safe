@@ -1,15 +1,15 @@
-# agent-reach
+# OpenWebIntel
 
 > Safe, local-first internet access for AI agents. Installs and health-checks upstream tools for 6 public sources — web pages, YouTube, GitHub, Bilibili, V2EX, and RSS. Zero login, zero cookies, zero third-party data services; content is fetched directly from the source.
 
 ## Quick Start
 
-- [Installation Guide](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/docs/install.md): Step-by-step setup for AI agents
-- [README](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/README.md): Full documentation
+- [Installation Guide](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/docs/install.md): Step-by-step setup for AI agents
+- [README](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/README.md): Full documentation
 
 ## Core Commands
 
-- [CLI Usage](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/docs/install.md): `agent-reach doctor --json` shows channel health; agents then call upstream tools directly (`yt-dlp`, `gh`, `bili`, `feedparser`, ...).
+- [CLI Usage](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/docs/install.md): `agent-reach doctor --json` shows channel health; agents then call upstream tools directly (`yt-dlp`, `gh`, `bili`, `feedparser`, ...).
 
 ## Key Features
 
@@ -24,8 +24,8 @@
 
 ## Troubleshooting
 
-- [Troubleshooting Guide](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/docs/troubleshooting.md)
+- [Troubleshooting Guide](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/docs/troubleshooting.md)
 
 ## Optional
 
-- [SKILL.md](https://github.com/liyongyan129-maker/agent-reach-safe/blob/main/agent_reach/skill/SKILL.md): Integration guide for AI agent frameworks (Claude Code, OpenClaw, Cursor, ...)
+- [SKILL.md](https://github.com/liyongyan129-maker/open-web-intel-agent/blob/main/agent_reach/skill/SKILL.md): Integration guide for AI agent frameworks (Claude Code, OpenClaw, Cursor, ...)
